@@ -1,0 +1,24 @@
+---
+- name: install
+  hosts: localhost
+  # roles:
+  #   - name: install docker
+  #     role: geerlingguy.docker
+  #     vars:
+  #       docker_users:
+  #         - "{{ ansible_user }}"
+  tasks:
+    - name: configure dot files
+      ansible.builtin.shell:
+        chdir: dotfiles
+        cmd: ./install
+
+    - name: install oh-my-zsh
+      ansible.builtin.import_tasks: tasks/omz.yaml
+
+    - name: install tmux package manager
+      ansible.builtin.git:
+        repo: https://github.com/tmux-plugins/tpm.git
+        dest: ~/.tmux/plugins/tpm
+        version: v3.1.0
+        depth: 1
