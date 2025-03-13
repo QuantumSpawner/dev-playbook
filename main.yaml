@@ -16,9 +16,5 @@
     - name: install oh-my-zsh
       ansible.builtin.import_tasks: tasks/omz.yaml
 
-    - name: install tmux package manager
-      ansible.builtin.git:
-        repo: https://github.com/tmux-plugins/tpm.git
-        dest: ~/.tmux/plugins/tpm
-        version: v3.1.0
-        depth: 1
+    - name: install tmux
+      ansible.builtin.import_tasks: tasks/tmux.yaml

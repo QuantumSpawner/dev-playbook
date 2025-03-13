@@ -1,0 +1,13 @@
+---
+- name: install dependencies
+  become: true
+  ansible.builtin.package:
+    name:
+      - tmux
+
+- name: install tmux package manager
+  ansible.builtin.git:
+    repo: https://github.com/tmux-plugins/tpm.git
+    dest: ~/.tmux/plugins/tpm
+    version: v3.1.0
+    depth: 1
