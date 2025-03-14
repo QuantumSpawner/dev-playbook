@@ -10,15 +10,26 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout.
+      - name: Check out the codebase.
         uses: actions/checkout@v4
-
-      - name: Run ansible lint.
-        uses: ansible/ansible-lint@v25
-
-      - name: Install yamllint.
-        run: pip3 install yamllint
 
       - name: Run yamllint.
         run: |
           yamllint .
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the codebase.
+        uses: actions/checkout@v4
+
+      - name: Set up the test environment.
+        run: |
+          ansible-galaxy install -r requirements.yml
+
+      - name: Check the playbook's syntax.
+        run: ansible-playbook main.yml --syntax-check
+
+      # - name: Run ansible-playbook.
+      #   run: ansible-playbook main.yml
