@@ -1,0 +1,8 @@
+---
+dotfiles_base_dir: "{{ playbook_dir }}/files/dotfiles"
+
+dotfiles_home: "~"
+dotfiles_files:
+  - .gitconfig
+  - .tmux.conf
+  - .zshrc
