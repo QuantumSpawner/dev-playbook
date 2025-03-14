@@ -1,11 +1,11 @@
 ---
-- name: install dependencies
+- name: Install dependencies.
   become: true
   ansible.builtin.package:
     name:
       - tmux
 
-- name: install tmux package manager
+- name: Install tmux package manager.
   ansible.builtin.git:
     repo: https://github.com/tmux-plugins/tpm.git
     dest: ~/.tmux/plugins/tpm

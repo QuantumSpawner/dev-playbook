@@ -1,20 +1,23 @@
 ---
-- name: install
+- name: Setup development environment.
   hosts: localhost
+
+  vars_files:
+    - files/dotfiles/dotfiles.yaml
+
   # roles:
-  #   - name: install docker
+  #   - name: Install docker.
   #     role: geerlingguy.docker
   #     vars:
   #       docker_users:
   #         - "{{ ansible_user }}"
-  tasks:
-    - name: configure dot files
-      ansible.builtin.shell:
-        chdir: dotfiles
-        cmd: ./install
 
-    - name: install oh-my-zsh
+  tasks:
+    - name: Configure dotfiles.
+      ansible.builtin.import_tasks: tasks/dotfiles.yaml
+
+    - name: Install oh-my-zsh.
       ansible.builtin.import_tasks: tasks/omz.yaml
 
-    - name: install tmux
+    - name: Install tmux.
       ansible.builtin.import_tasks: tasks/tmux.yaml
