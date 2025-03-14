@@ -5,19 +5,36 @@
   vars_files:
     - files/dotfiles/dotfiles.yaml
 
-  # roles:
-  #   - name: Install docker.
-  #     role: geerlingguy.docker
-  #     vars:
-  #       docker_users:
-  #         - "{{ ansible_user }}"
-
   tasks:
+    - name: Install common packages.
+      become: true
+      ansible.builtin.package:
+        package:
+          - btop
+          - ca-certificates
+          - curl
+          - git
+          - iputils-ping
+          - net-tools
+          - python3
+          - python3-pip
+          - unzip
+          - vim
+          - wget
+          - zip
+
     - name: Configure dotfiles.
       ansible.builtin.import_tasks: tasks/dotfiles.yaml
 
     - name: Install oh-my-zsh.
       ansible.builtin.import_tasks: tasks/omz.yaml
 
-    - name: Install tmux.
+    - name: Install tmux and plugins.
       ansible.builtin.import_tasks: tasks/tmux.yaml
+
+  roles:
+    - name: Install docker.
+      role: geerlingguy.docker
+      vars:
+        docker_users:
+          - "{{ ansible_user }}"
