@@ -63,5 +63,5 @@ This repository uses both [ansible-lint](https://ansible.readthedocs.io/projects
 
 ### Configuration
 
-- ansible-lint: [`.ansible-lint`](.ansible-lint) ([reference](https://ansible.readthedocs.io/projects/lint/configuring/#ansible-lint-configuration))
+- ansible-lint: [`.ansible-lint`](.ansible-lint) ([reference](https://ansible.readthedocs.io/projects/lint/configuring))
 - yamllint: [`.yamllint`](.yamllint) ([reference](https://yamllint.readthedocs.io/en/stable/configuration.html))
