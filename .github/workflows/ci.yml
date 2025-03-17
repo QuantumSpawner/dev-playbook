@@ -31,5 +31,6 @@ jobs:
       - name: Check the playbook's syntax.
         run: ansible-playbook main.yaml desktop.yaml --syntax-check
 
-      - name: Run main.yaml.
-        run: ansible-playbook main.yaml desktop.yaml
+      # TODO: test playbook, currently not because of secrets.
+      # - name: Run main.yaml.
+      #   run: ansible-playbook main.yaml desktop.yaml
