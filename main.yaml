@@ -25,12 +25,15 @@
 
     - name: Configure dotfiles.
       ansible.builtin.import_tasks: tasks/dotfiles.yaml
+      tags: [dotfiles]
 
     - name: Install oh-my-zsh.
       ansible.builtin.import_tasks: tasks/omz.yaml
+      tags: [omz]
 
     - name: Install tmux and plugins.
       ansible.builtin.import_tasks: tasks/tmux.yaml
+      tags: [tmux]
 
   roles:
     - name: Install docker.
@@ -38,3 +41,4 @@
       vars:
         docker_users:
           - "{{ ansible_user }}"
+      tags: [docker]

@@ -1,4 +1,5 @@
 ---
 roles:
   - name: artis3n.tailscale
+  - name: gantsign.visual-studio-code
   - name: geerlingguy.docker

@@ -1,0 +1,8 @@
+---
+- name: Additional setups for desktop.
+  hosts: localhost
+
+  roles:
+    - name: Install vscode.
+      role: gantsign.visual-studio-code
+      tags: [vscode]
