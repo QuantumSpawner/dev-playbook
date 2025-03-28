@@ -56,8 +56,10 @@ Personal development environment setup using Ansible, inspired by [geerlingguy/m
 3. Run the playbook.
 
     ```bash
-    ansible-playbook main.yaml --ask-pass --ask-become-pass -i rpi.yaml
+    ansible-playbook main.yaml remote.yaml --ask-pass --ask-become-pass -i rpi.yaml
     ```
+
+This will also add the SSH key to the remote machine. After this, you can run the playbook without the `--ask-pass` option.
 
 ## Linting
 

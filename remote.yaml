@@ -1,0 +1,10 @@
+---
+- name: Additional setups for remote machines.
+  hosts: all
+
+  tasks:
+    - name:
+      ansible.posix.authorized_key:
+        user: "{{ ansible_user }}"
+        key: "{{ lookup('file', lookup('env','HOME') + '/.ssh/id_ed25519.pub') }}"
+      tags: [terminal]
