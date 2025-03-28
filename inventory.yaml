@@ -1,4 +1,6 @@
 ---
 all:
   hosts:
-    localhosts:
+    localhost:
+      ansible_connection: local
+      ansible_user: "{{ lookup('ansible.builtin.env', 'USER') }}"

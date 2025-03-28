@@ -35,7 +35,28 @@ Personal development environment setup using Ansible, inspired by [geerlingguy/m
 4. Run the playbook.
 
     ```bash
-    ansible-playbook main.yaml -ask-become-pass --ask-vault-pass
+    ansible-playbook main.yaml --ask-become-pass
+    ```
+
+### Install on Remote Machines
+
+1. Finish step 1 to 3 from [Installation](#installation).
+2. Add an inventory file to this repostory such as `rpi.yaml` with the following content:
+
+    ```yaml
+    all:
+      hosts:
+        raspberrypi.local:
+          ansible_user: pi
+    ```
+
+    > [!NOTE]
+    > Change `raspberrypi.local` to the IP address of your remote machine and `pi` to the username of your remote machine.
+
+3. Run the playbook.
+
+    ```bash
+    ansible-playbook main.yaml --ask-pass --ask-become-pass -i rpi.yaml
     ```
 
 ## Linting

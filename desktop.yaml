@@ -1,6 +1,6 @@
 ---
 - name: Additional setups for desktop.
-  hosts: localhost
+  hosts: all
 
   roles:
     - name: Install vscode.

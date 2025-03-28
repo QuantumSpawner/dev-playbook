@@ -1,6 +1,6 @@
 ---
 - name: Setup development environment.
-  hosts: localhost
+  hosts: all
 
   roles:
     - name: Configure dotfiles.
