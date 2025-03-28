@@ -1,8 +1,0 @@
----
-dotfiles_base_dir: "{{ playbook_dir }}/files/dotfiles"
-
-dotfiles_home: "{{ lookup('ansible.builtin.env', 'HOME') }}"
-dotfiles_files:
-  - .gitconfig
-  - .tmux.conf
-  - .zshrc

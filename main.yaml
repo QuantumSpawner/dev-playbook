@@ -2,8 +2,26 @@
 - name: Setup development environment.
   hosts: localhost
 
-  vars_files:
-    - files/dotfiles/dotfiles.yaml
+  roles:
+    - name: Configure dotfiles.
+      role: geerlingguy.dotfiles
+      vars:
+        dotfiles_repo: "https://github.com/QuantumSpawner/.dotfiles.git"
+        dotfiles_repo_local_destination: "~/.dotfiles"
+        dotfiles_home: "~"
+        dotfiles_files:
+          - .gitconfig
+          - .tmux.conf
+          - .zshrc
+      tags: [dotfiles, terminal]
+
+    - name: Install docker.
+      become: true
+      role: geerlingguy.docker
+      vars:
+        docker_users:
+          - "{{ ansible_user }}"
+      tags: [docker]
 
   tasks:
     - name: Install common packages.
@@ -14,18 +32,11 @@
           - ca-certificates
           - curl
           - git
-          - iputils-ping
           - net-tools
-          - python3
-          - python3-pip
           - unzip
           - vim
           - wget
           - zip
-
-    - name: Configure dotfiles.
-      ansible.builtin.import_tasks: tasks/dotfiles.yaml
-      tags: [terminal]
 
     - name: Install oh-my-zsh.
       ansible.builtin.import_tasks: tasks/omz.yaml
@@ -34,11 +45,3 @@
     - name: Install tmux and plugins.
       ansible.builtin.import_tasks: tasks/tmux.yaml
       tags: [terminal]
-
-  roles:
-    - name: Install docker.
-      role: geerlingguy.docker
-      vars:
-        docker_users:
-          - "{{ ansible_user }}"
-      tags: [docker]
