@@ -2,6 +2,22 @@
 - name: Setup development environment.
   hosts: all
 
+  pre_tasks:
+    - name: Install common packages.
+      become: true
+      ansible.builtin.package:
+        package:
+          - btop
+          - ca-certificates
+          - curl
+          - git
+          - net-tools
+          - unzip
+          - vim
+          - wget
+          - zip
+      tags: [always]
+
   roles:
     - name: Configure dotfiles.
       role: geerlingguy.dotfiles
@@ -24,20 +40,6 @@
       tags: [docker]
 
   tasks:
-    - name: Install common packages.
-      become: true
-      ansible.builtin.package:
-        package:
-          - btop
-          - ca-certificates
-          - curl
-          - git
-          - net-tools
-          - unzip
-          - vim
-          - wget
-          - zip
-
     - name: Install oh-my-zsh.
       ansible.builtin.import_tasks: tasks/omz.yaml
       tags: [terminal]
