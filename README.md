@@ -20,10 +20,10 @@ Personal development environment setup using Ansible, inspired by [geerlingguy/m
         . .venv/bin/activate
         ```
 
-    2. Install Ansible.
+    2. Install Ansible (and other dependencies).
 
         ```bash
-        pip install ansible
+        pip install -r requirements.txt
         ```
 
 3. Install required Ansible roles.
@@ -63,26 +63,14 @@ This will also add the SSH key to the remote machine. After this, you can run th
 
 ## Linting
 
-This repository uses both [ansible-lint](https://ansible.readthedocs.io/projects/lint) and [yamllint](https://yamllint.readthedocs.io/en/stable/index.htmlhttps://yamllint.readthedocs.io) for linting.
+This repository uses both [ansible-lint](https://ansible.readthedocs.io/projects/lint) and [yamllint](https://yamllint.readthedocs.io/en/stable/index.htmlhttps://yamllint.readthedocs.io) for linting, which should already be installed if you followed the [Installation](#installation) steps.
 
-1. Install ansible-lint and yamllint.
+Then, lint the code by:
 
-    ```bash
-    # activate the python virtual environment
-    pip install ansible-lint yamllint
-    ```
-
-2. Run ansible-lint
-
-    ```bash
-    ansible-lint
-    ```
-
-3. Run yamllint
-
-    ```bash
-    yamllint .
-    ```
+```bash
+yamllint .
+ansible-lint
+```
 
 ### Configuration
 

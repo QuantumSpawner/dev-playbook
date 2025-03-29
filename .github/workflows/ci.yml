@@ -13,9 +13,13 @@ jobs:
       - name: Check out the codebase.
         uses: actions/checkout@v4
 
-      - name: Run yamllint.
+      - name: Install dependencies.
+        run: pip install -r requirements.txt
+
+      - name: Lint the code.
         run: |
           yamllint .
+          ansible-lint
 
   test:
     name: Test
@@ -24,9 +28,11 @@ jobs:
       - name: Check out the codebase.
         uses: actions/checkout@v4
 
-      - name: Set up the test environment.
-        run: |
-          ansible-galaxy install -r requirements.yaml
+      - name: Install dependencies.
+        run: pip install -r requirements.txt
+
+      - name: Install ansible dependencies.
+        run: ansible-galaxy install -r requirements.yaml
 
       - name: Check the playbook's syntax.
         run: ansible-playbook main.yaml remote.yaml desktop.yaml --syntax-check
