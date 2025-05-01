@@ -4,6 +4,7 @@
   ansible.builtin.package:
     name:
       - tmux
+      - xsel # tmux-yank
 
 - name: Install tmux package manager.
   ansible.builtin.git:
