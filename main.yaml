@@ -6,12 +6,13 @@
     - name: Install common packages.
       become: true
       ansible.builtin.package:
-        package:
+        name:
           - btop
           - ca-certificates
           - curl
           - git
           - net-tools
+          - python3-pip
           - unzip
           - vim
           - wget
@@ -42,8 +43,8 @@
   tasks:
     - name: Install oh-my-zsh.
       ansible.builtin.import_tasks: tasks/omz.yaml
-      tags: [terminal]
+      tags: [zsh, terminal]
 
     - name: Install tmux and plugins.
       ansible.builtin.import_tasks: tasks/tmux.yaml
-      tags: [terminal]
+      tags: [tmux, terminal]

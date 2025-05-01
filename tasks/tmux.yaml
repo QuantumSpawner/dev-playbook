@@ -11,3 +11,9 @@
     dest: ~/.tmux/plugins/tpm
     version: v3.1.0
     depth: 1
+
+- name: Install tmux plugins.
+  ansible.builtin.command:
+    cmd: ~/.tmux/plugins/tpm/bin/install_plugins
+  register: install_tmux_plugins
+  changed_when: "'Installing' in install_tmux_plugins.stdout"
