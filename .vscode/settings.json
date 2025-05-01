@@ -1,6 +1,6 @@
 {
     "files.associations": {
-        "**/tasks/**/*": "ansible",
+        "**/tasks/**/*": "ansible"
     },
     "ansible.python.interpreterPath": "${workspaceFolder}/.venv/bin/python"
 }

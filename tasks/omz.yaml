@@ -1,23 +1,26 @@
 ---
-- name: Install dependencies.
+- name: Install tumx dependencies.
   become: true
   ansible.builtin.package:
     name:
       - zsh
 
 - name: Install oh-my-zsh. # noqa: latest
+  become: false
   ansible.builtin.git:
     repo: https://github.com/ohmyzsh/ohmyzsh.git
     dest: ~/.oh-my-zsh
     depth: 1
 
 - name: Install zsh-autosuggestions plugin. # noqa: latest
+  become: false
   ansible.builtin.git:
     repo: https://github.com/zsh-users/zsh-autosuggestions
     dest: ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
     depth: 1
 
 - name: Install zsh-syntax-highlighting plugin. # noqa: latest
+  become: false
   ansible.builtin.git:
     repo: https://github.com/zsh-users/zsh-syntax-highlighting.git
     dest: ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting

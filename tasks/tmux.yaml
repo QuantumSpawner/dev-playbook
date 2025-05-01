@@ -1,5 +1,5 @@
 ---
-- name: Install dependencies.
+- name: Install tmux dependencies.
   become: true
   ansible.builtin.package:
     name:
@@ -7,6 +7,7 @@
       - xsel # tmux-yank
 
 - name: Install tmux package manager.
+  become: false
   ansible.builtin.git:
     repo: https://github.com/tmux-plugins/tpm.git
     dest: ~/.tmux/plugins/tpm
@@ -14,6 +15,7 @@
     depth: 1
 
 - name: Install tmux plugins.
+  become: false
   ansible.builtin.command:
     cmd: ~/.tmux/plugins/tpm/bin/install_plugins
   register: install_tmux_plugins

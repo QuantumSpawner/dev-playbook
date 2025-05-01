@@ -20,18 +20,6 @@
       tags: [always]
 
   roles:
-    - name: Configure dotfiles.
-      role: geerlingguy.dotfiles
-      vars:
-        dotfiles_repo: "https://github.com/QuantumSpawner/.dotfiles.git"
-        dotfiles_repo_local_destination: "~/.dotfiles"
-        dotfiles_home: "~"
-        dotfiles_files:
-          - .gitconfig
-          - .tmux.conf
-          - .zshrc
-      tags: [dotfiles, terminal]
-
     - name: Install docker.
       become: true
       role: geerlingguy.docker
@@ -41,6 +29,10 @@
       tags: [docker]
 
   tasks:
+    - name: Configure dotfiles.
+      ansible.builtin.import_tasks: tasks/dotfiles.yaml
+      tags: [dotfiles, terminal]
+
     - name: Install oh-my-zsh.
       ansible.builtin.import_tasks: tasks/omz.yaml
       tags: [zsh, terminal]

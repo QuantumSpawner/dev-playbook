@@ -1,0 +1,20 @@
+---
+- name: Install dotfiles dependencies.
+  become: true
+  ansible.builtin.package:
+    name:
+      - stow
+
+- name: Clone dotfiles repository. # noqa: latest
+  become: false
+  ansible.builtin.git:
+    repo: https://github.com/QuantumSpawner/.dotfiles.git
+    dest: ~/.dotfiles
+
+- name: Deploy dotfiles.
+  become: false
+  ansible.builtin.command:
+    cmd: "stow -v -t ~ ."
+    chdir: ~/.dotfiles
+  register: stow
+  changed_when: "'LINK: ' in stow.stderr"
