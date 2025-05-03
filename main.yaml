@@ -14,7 +14,6 @@
           - net-tools
           - python3-pip
           - unzip
-          - vim
           - wget
           - zip
       tags: [always]
@@ -40,3 +39,7 @@
     - name: Install tmux and plugins.
       ansible.builtin.import_tasks: tasks/tmux.yaml
       tags: [tmux, terminal]
+
+    - name: Install vim.
+      ansible.builtin.import_tasks: tasks/vim.yaml
+      tags: [vim]

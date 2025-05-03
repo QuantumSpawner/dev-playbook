@@ -1,0 +1,7 @@
+---
+- name: Install vim dependencies.
+  become: true
+  ansible.builtin.package:
+    name:
+      - vim
+      - vim-gtk3
