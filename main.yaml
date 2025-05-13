@@ -35,7 +35,7 @@
           vars:
             dotfile_repo: "https://github.com/QuantumSpawner/.dotfiles.git"
             dotfile_dir: "{{ ansible_env.HOME }}/.dotfiles"
-            dotfiles_home: "{{ ansible_env.HOME }}"
+            dotfile_home: "{{ ansible_env.HOME }}"
           tags: [always]
       tags: [dotfiles, terminal]
 
