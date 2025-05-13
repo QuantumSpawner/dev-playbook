@@ -1,20 +1,57 @@
 ---
-- name: Install dotfiles dependencies.
-  become: true
-  ansible.builtin.package:
-    name:
-      - stow
-
 - name: Clone dotfiles repository. # noqa: latest
   become: false
   ansible.builtin.git:
-    repo: https://github.com/QuantumSpawner/.dotfiles.git
-    dest: ~/.dotfiles
+    repo: "{{ dotfile_repo }}"
+    dest: "{{ dotfile_dir }}"
 
-- name: Deploy dotfiles.
+- name: Find all files recursively in dotfile directory.
+  ansible.builtin.find:
+    paths: "{{ dotfile_dir }}"
+    file_type: file
+    hidden: true
+    recurse: true
+  register: found_files
+
+- name: Only keep dotfiles in relative pathes that are not in .git directory.
+  ansible.builtin.set_fact:
+    dotfiles: >-
+      {{ found_files.files
+       | map(attribute='path')
+       | map('regex_replace', '^' ~ dotfile_dir ~ '/?', '')
+       | reject('search', '.git/')
+       | list }}
+
+# referenced from: [geerlingguy/ansible-role-dotfiles]
+# (https://github.com/geerlingguy/ansible-role-dotfiles/blob/master/tasks/main.yml)
+- name: Ensure all configured dotfiles are links.
+  ansible.builtin.command: "ls -F {{ dotfiles_home }}/{{ item }}"
+  register: existing_dotfile_info
+  failed_when: false
+  check_mode: false
+  changed_when: false
+  with_items: "{{ dotfiles }}"
+
+- name: Remove existing dotfiles file if a replacement is being linked.
+  ansible.builtin.file:
+    path: "{{ dotfiles_home }}/{{ item }}"
+    state: absent
+  when: "'@' not in item.1.stdout"
+  with_indexed_items: "{{ existing_dotfile_info.results }}"
+
+- name: Ensure parent folders of link dotfiles exist.
   become: false
-  ansible.builtin.command:
-    cmd: "stow -v -t ~ ."
-    chdir: ~/.dotfiles
-  register: stow
-  changed_when: "'LINK: ' in stow.stderr"
+  ansible.builtin.file:
+    path: "{{ (dotfiles_home ~ '/' ~ item) | dirname }}"
+    state: directory
+    mode: "0755"
+    follow: true
+  with_items: "{{ dotfiles }}"
+
+- name: Link dotfiles into home folder.
+  become: false
+  ansible.builtin.file:
+    src: "{{ dotfile_dir }}/{{ item }}"
+    dest: "{{ dotfiles_home }}/{{ item }}"
+    state: link
+  with_items: "{{ dotfiles }}"

@@ -29,7 +29,14 @@
 
   tasks:
     - name: Configure dotfiles.
-      ansible.builtin.import_tasks: tasks/dotfiles.yaml
+      ansible.builtin.include_tasks:
+        file: tasks/dotfiles.yaml
+        apply:
+          vars:
+            dotfile_repo: "https://github.com/QuantumSpawner/.dotfiles.git"
+            dotfile_dir: "{{ ansible_env.HOME }}/.dotfiles"
+            dotfiles_home: "{{ ansible_env.HOME }}"
+          tags: [always]
       tags: [dotfiles, terminal]
 
     - name: Install oh-my-zsh.
@@ -42,4 +49,4 @@
 
     - name: Install vim.
       ansible.builtin.import_tasks: tasks/vim.yaml
-      tags: [vim]
+      tags: [vim, terminal]
