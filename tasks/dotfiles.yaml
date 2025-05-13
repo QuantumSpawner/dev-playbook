@@ -13,12 +13,13 @@
     recurse: true
   register: found_files
 
-- name: Only keep dotfiles in relative pathes that are not in .git directory.
+- name: Only keep dotfiles in relative paths that begin with a '.' and not in .git directory.
   ansible.builtin.set_fact:
     dotfiles: >-
       {{ found_files.files
        | map(attribute='path')
        | map('regex_replace', '^' ~ dotfile_dir ~ '/?', '')
+       | reject('match', '^[^.].*')
        | reject('search', '.git/')
        | list }}
 
