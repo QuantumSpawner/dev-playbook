@@ -26,7 +26,7 @@ Personal development environment setup using Ansible, inspired by [geerlingguy/m
         pip install -r requirements.txt
         ```
 
-3. Install required Ansible roles.
+3. Install required Ansible roles and collections.
 
     ```bash
     ansible-galaxy install -r requirements.yaml

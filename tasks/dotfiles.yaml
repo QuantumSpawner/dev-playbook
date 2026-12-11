@@ -23,22 +23,24 @@
        | reject('search', '.git/')
        | list }}
 
-# referenced from: [geerlingguy/ansible-role-dotfiles]
-# (https://github.com/geerlingguy/ansible-role-dotfiles/blob/master/tasks/main.yml)
-- name: Ensure all configured dotfiles are links.
-  ansible.builtin.command: "ls -F {{ dotfile_home }}/{{ item }}"
+- name: Check existing dotfile destinations.
+  ansible.builtin.stat:
+    path: "{{ dotfile_home }}/{{ item }}"
+    follow: false
+    get_checksum: false
+    get_mime: false
+    get_attributes: false
   register: existing_dotfile_info
-  failed_when: false
-  check_mode: false
-  changed_when: false
-  with_items: "{{ dotfiles }}"
+  loop: "{{ dotfiles }}"
 
 - name: Remove existing dotfiles file if a replacement is being linked.
   ansible.builtin.file:
-    path: "{{ dotfile_home }}/{{ item }}"
+    path: "{{ dotfile_home }}/{{ item.item }}"
     state: absent
-  when: "'@' not in item.1.stdout"
-  with_indexed_items: "{{ existing_dotfile_info.results }}"
+  when: item.stat.exists and not item.stat.islnk
+  loop: "{{ existing_dotfile_info.results }}"
+  loop_control:
+    label: "{{ item.item }}"
 
 - name: Ensure parent folders of link dotfiles exist.
   become: false
@@ -47,7 +49,7 @@
     state: directory
     mode: "0755"
     follow: true
-  with_items: "{{ dotfiles }}"
+  loop: "{{ dotfiles }}"
 
 - name: Link dotfiles into home folder.
   become: false
@@ -55,4 +57,4 @@
     src: "{{ dotfile_dir }}/{{ item }}"
     dest: "{{ dotfile_home }}/{{ item }}"
     state: link
-  with_items: "{{ dotfiles }}"
+  loop: "{{ dotfiles }}"

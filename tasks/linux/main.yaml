@@ -1,0 +1,66 @@
+---
+- name: Install common packages.
+  become: true
+  ansible.builtin.package:
+    name:
+      - btop
+      - ca-certificates
+      - curl
+      - git
+      - net-tools
+      - python3-pip
+      - unzip
+      - wget
+      - zip
+  tags: [always]
+
+- name: Install Docker.
+  become: true
+  ansible.builtin.import_role:
+    name: geerlingguy.docker
+  vars:
+    docker_users:
+      - "{{ ansible_user }}"
+  tags: [docker]
+
+- name: Configure dotfiles.
+  ansible.builtin.import_tasks: ../dotfiles.yaml
+  tags: [dotfiles, terminal]
+
+- name: Configure zsh.
+  tags: [zsh, terminal]
+  block:
+    - name: Install zsh.
+      become: true
+      ansible.builtin.package:
+        name: zsh
+
+    - name: Install Oh My Zsh and plugins.
+      ansible.builtin.import_tasks: ../omz.yaml
+
+    - name: Change user shell to zsh.
+      become: true
+      ansible.builtin.user:
+        name: "{{ ansible_user }}"
+        shell: /bin/zsh
+
+- name: Configure tmux.
+  tags: [tmux, terminal]
+  block:
+    - name: Install tmux and xsel.
+      become: true
+      ansible.builtin.package:
+        name:
+          - tmux
+          - xsel # tmux-yank
+
+    - name: Install tmux plugins.
+      ansible.builtin.import_tasks: ../tmux.yaml
+
+- name: Install Vim.
+  become: true
+  ansible.builtin.package:
+    name:
+      - vim
+      - vim-gtk3
+  tags: [vim, terminal]

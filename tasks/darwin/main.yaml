@@ -1,0 +1,37 @@
+---
+- name: Install common packages.
+  community.general.homebrew:
+    name:
+      - btop
+      - wget
+  tags: [always]
+
+- name: Install Docker Desktop.
+  community.general.homebrew_cask:
+    name: docker-desktop
+    accept_external_apps: true
+    sudo_password: "{{ docker_cask_sudo_password | default(omit) }}"
+  tags: [docker]
+
+- name: Configure dotfiles.
+  ansible.builtin.import_tasks: ../dotfiles.yaml
+  tags: [dotfiles, terminal]
+
+- name: Install Oh My Zsh and plugins.
+  ansible.builtin.import_tasks: ../omz.yaml
+  tags: [zsh, terminal]
+
+- name: Configure tmux.
+  tags: [tmux, terminal]
+  block:
+    - name: Install tmux.
+      community.general.homebrew:
+        name: tmux
+
+    - name: Install tmux plugins.
+      ansible.builtin.import_tasks: ../tmux.yaml
+
+- name: Install Vim.
+  community.general.homebrew:
+    name: vim
+  tags: [vim, terminal]

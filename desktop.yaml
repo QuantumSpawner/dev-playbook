@@ -2,7 +2,13 @@
 - name: Additional setups for desktop.
   hosts: all
 
-  roles:
-    - name: Install vscode.
-      role: gantsign.visual-studio-code
-      tags: [vscode]
+  tasks:
+    - name: Load Linux tasks.
+      ansible.builtin.include_tasks: tasks/linux/desktop.yaml
+      when: ansible_facts['system'] == 'Linux'
+      tags: [always]
+
+    - name: Load macOS tasks.
+      ansible.builtin.include_tasks: tasks/darwin/desktop.yaml
+      when: ansible_facts['system'] == 'Darwin'
+      tags: [always]

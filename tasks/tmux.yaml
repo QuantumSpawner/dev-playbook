@@ -1,11 +1,4 @@
 ---
-- name: Install tmux dependencies.
-  become: true
-  ansible.builtin.package:
-    name:
-      - tmux
-      - xsel # tmux-yank
-
 - name: Install tmux package manager.
   become: false
   ansible.builtin.git:

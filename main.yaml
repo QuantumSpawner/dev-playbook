@@ -2,51 +2,18 @@
 - name: Setup development environment.
   hosts: all
 
-  pre_tasks:
-    - name: Install common packages.
-      become: true
-      ansible.builtin.package:
-        name:
-          - btop
-          - ca-certificates
-          - curl
-          - git
-          - net-tools
-          - python3-pip
-          - unzip
-          - wget
-          - zip
-      tags: [always]
-
-  roles:
-    - name: Install docker.
-      become: true
-      role: geerlingguy.docker
-      vars:
-        docker_users:
-          - "{{ ansible_user }}"
-      tags: [docker]
+  vars:
+    dotfile_repo: https://github.com/QuantumSpawner/.dotfiles.git
+    dotfile_dir: "{{ ansible_facts['env']['HOME'] }}/.dotfiles"
+    dotfile_home: "{{ ansible_facts['env']['HOME'] }}"
 
   tasks:
-    - name: Configure dotfiles.
-      ansible.builtin.include_tasks:
-        file: tasks/dotfiles.yaml
-        apply:
-          vars:
-            dotfile_repo: "https://github.com/QuantumSpawner/.dotfiles.git"
-            dotfile_dir: "{{ ansible_env.HOME }}/.dotfiles"
-            dotfile_home: "{{ ansible_env.HOME }}"
-          tags: [always]
-      tags: [dotfiles, terminal]
+    - name: Load Linux tasks.
+      ansible.builtin.include_tasks: tasks/linux/main.yaml
+      when: ansible_facts['system'] == 'Linux'
+      tags: [always]
 
-    - name: Install oh-my-zsh.
-      ansible.builtin.import_tasks: tasks/omz.yaml
-      tags: [zsh, terminal]
-
-    - name: Install tmux and plugins.
-      ansible.builtin.import_tasks: tasks/tmux.yaml
-      tags: [tmux, terminal]
-
-    - name: Install vim.
-      ansible.builtin.import_tasks: tasks/vim.yaml
-      tags: [vim, terminal]
+    - name: Load macOS tasks.
+      ansible.builtin.include_tasks: tasks/darwin/main.yaml
+      when: ansible_facts['system'] == 'Darwin'
+      tags: [always]
