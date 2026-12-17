@@ -7,6 +7,10 @@
     dotfile_dir: "{{ ansible_facts['env']['HOME'] }}/.dotfiles"
     dotfile_home: "{{ ansible_facts['env']['HOME'] }}"
 
+    # when set, copys dotfiles from this directory to remote hosts instead of
+    # cloning from repo
+    # dotfile_source: "{{ lookup('ansible.builtin.env', 'HOME') }}/.dotfiles"
+
   tasks:
     - name: Load Linux tasks.
       ansible.builtin.include_tasks: tasks/linux/main.yaml

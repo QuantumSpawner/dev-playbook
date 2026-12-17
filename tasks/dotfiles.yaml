@@ -4,6 +4,15 @@
   ansible.builtin.git:
     repo: "{{ dotfile_repo }}"
     dest: "{{ dotfile_dir }}"
+  when: dotfile_source is not defined
+
+- name: Copy dotfiles from the controller.
+  become: false
+  ansible.builtin.copy:
+    src: "{{ dotfile_source }}/"
+    dest: "{{ dotfile_dir }}/"
+    mode: preserve
+  when: dotfile_source is defined
 
 - name: Find all files recursively in dotfile directory.
   ansible.builtin.find:
