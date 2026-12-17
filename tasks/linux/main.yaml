@@ -1,4 +1,11 @@
 ---
+- name: Update APT.
+  become: true
+  ansible.builtin.apt:
+    update_cache: true
+  when: ansible_facts['pkg_mgr'] == 'apt'
+  tags: [always]
+
 - name: Install common packages.
   become: true
   ansible.builtin.package:
